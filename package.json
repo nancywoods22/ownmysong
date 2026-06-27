@@ -1,0 +1,17 @@
+{
+  "name": "ownmysong",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ownmysong.com — custom children's song intake form and lyric engine",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

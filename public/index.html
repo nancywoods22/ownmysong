@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ownmysong — A Song Just for Them</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #FAF5EC;
+    --paper-2: #F3EAD7;
+    --card: #FFFDF8;
+    --ink: #33233D;
+    --ink-soft: #6B5870;
+    --gold: #E0A436;
+    --gold-deep: #C0851F;
+    --rose: #DB8A8E;
+    --teal: #3F8079;
+    --line: rgba(51, 35, 61, 0.14);
+    --shadow: 0 18px 50px -28px rgba(51, 35, 61, 0.55);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(120% 80% at 50% -10%, #FCF8F0 0%, var(--paper) 55%, var(--paper-2) 100%);
+    color: var(--ink);
+    font-family: "Nunito", system-ui, sans-serif;
+    line-height: 1.6; min-height: 100vh; padding: 40px 20px 80px;
+  }
+  .wrap { max-width: 660px; margin: 0 auto; }
+  .brand-mark {
+    display: flex; align-items: center; gap: 10px; font-weight: 800;
+    letter-spacing: 0.02em; font-size: 0.78rem; text-transform: uppercase;
+    color: var(--gold-deep); justify-content: center; margin-bottom: 22px;
+  }
+  .brand-mark .notes { font-size: 1rem; color: var(--gold); }
+  .brand-mark .rule { height: 1px; width: 34px; background: var(--line); }
+  h1 {
+    font-family: "Fraunces", Georgia, serif; font-weight: 600;
+    font-size: clamp(2.1rem, 6vw, 3.1rem); line-height: 1.04; text-align: center;
+    margin: 0 0 12px; letter-spacing: -0.01em;
+  }
+  h1 em { font-style: italic; color: var(--gold-deep); }
+  .sub { text-align: center; color: var(--ink-soft); font-size: 1.05rem; max-width: 460px; margin: 0 auto 38px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: clamp(22px, 4vw, 38px); }
+  .group { margin-bottom: 26px; }
+  .group:last-of-type { margin-bottom: 8px; }
+  .eyebrow {
+    font-family: "Fraunces", serif; font-size: 0.82rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.12em; color: var(--teal);
+    margin: 0 0 14px; display: flex; align-items: center; gap: 8px;
+  }
+  .eyebrow span.n {
+    font-family: "Nunito", sans-serif; font-weight: 800; background: var(--teal); color: #fff;
+    width: 22px; height: 22px; border-radius: 50%; display: inline-flex;
+    align-items: center; justify-content: center; font-size: 0.72rem; letter-spacing: 0;
+  }
+  label { display: block; font-weight: 700; font-size: 0.92rem; margin: 0 0 6px; }
+  .hint { font-weight: 500; color: var(--ink-soft); font-size: 0.82rem; }
+  .field { margin-bottom: 16px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 480px) { .row { grid-template-columns: 1fr; } }
+  input, select, textarea {
+    width: 100%; font-family: inherit; font-size: 1rem; color: var(--ink);
+    background: var(--paper); border: 1.5px solid var(--line); border-radius: 11px;
+    padding: 12px 14px; transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+  }
+  textarea { resize: vertical; min-height: 78px; line-height: 1.5; }
+  input::placeholder, textarea::placeholder { color: #b6a9bc; }
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--gold); background: #fff;
+    box-shadow: 0 0 0 4px rgba(224, 163, 54, 0.16);
+  }
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B5870' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center; padding-right: 38px;
+  }
+  .cta {
+    width: 100%; font-family: "Fraunces", serif; font-size: 1.12rem; font-weight: 600;
+    color: #fff; cursor: pointer; background: linear-gradient(180deg, #E9AE45, var(--gold-deep));
+    border: none; border-radius: 13px; padding: 15px 20px; margin-top: 8px;
+    box-shadow: 0 12px 26px -12px rgba(192, 133, 31, 0.85);
+    transition: transform 0.12s, filter 0.18s; display: flex; align-items: center; justify-content: center; gap: 9px;
+  }
+  .cta:hover { filter: brightness(1.04); transform: translateY(-1px); }
+  .cta:active { transform: translateY(0); }
+  .cta:disabled { filter: grayscale(0.35) brightness(0.96); cursor: wait; box-shadow: none; }
+  .sheet-zone { margin-top: 30px; }
+  .sheet {
+    position: relative;
+    background: linear-gradient(var(--card), var(--card)) padding-box,
+      repeating-linear-gradient(180deg, transparent 0 33px, rgba(63,128,121,0.10) 33px 34px);
+    border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow);
+    padding: clamp(22px, 4vw, 34px); opacity: 0; transform: translateY(14px);
+    animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+  .sheet-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .sheet-head h2 { font-family: "Fraunces", serif; font-weight: 600; font-size: 1.5rem; margin: 0; }
+  .sheet-head .for { color: var(--ink-soft); font-size: 0.9rem; font-weight: 600; }
+  .lyrics {
+    width: 100%; font-family: "Nunito", sans-serif; font-size: 1.02rem; line-height: 1.85;
+    color: var(--ink); background: transparent; border: none; padding: 0; min-height: 320px; white-space: pre-wrap;
+  }
+  .lyrics:focus { outline: none; box-shadow: none; background: transparent; }
+  .sheet-actions { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+  .btn {
+    font-family: "Nunito", sans-serif; font-weight: 800; font-size: 0.95rem; cursor: pointer;
+    border-radius: 11px; padding: 12px 20px; border: 1.5px solid transparent;
+    transition: transform 0.12s, filter 0.16s, background 0.16s; flex: 1 1 auto;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-approve { background: var(--teal); color: #fff; }
+  .btn-approve:hover { filter: brightness(1.06); }
+  .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn-ghost:hover { background: var(--paper); }
+  .edit-note { font-size: 0.84rem; color: var(--ink-soft); margin: 14px 0 0; font-weight: 600; }
+  .done { text-align: center; padding: 14px 6px 4px; opacity: 0; animation: rise 0.5s ease forwards; }
+  .done .check {
+    width: 52px; height: 52px; border-radius: 50%; background: var(--teal); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 12px;
+  }
+  .done h3 { font-family: "Fraunces", serif; font-weight: 600; font-size: 1.4rem; margin: 0 0 6px; }
+  .done p { color: var(--ink-soft); margin: 0 auto; max-width: 380px; }
+  .error {
+    background: #fbeaea; border: 1px solid var(--rose); color: #8a3a3e;
+    border-radius: 12px; padding: 12px 16px; font-weight: 600; font-size: 0.92rem; margin-top: 16px;
+  }
+  .footnote { text-align: center; color: var(--ink-soft); font-size: 0.82rem; margin-top: 26px; }
+  @media (prefers-reduced-motion: reduce) {
+    .sheet, .done { animation: none; opacity: 1; transform: none; }
+    .cta:hover, .btn:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand-mark">
+      <span class="rule"></span><span class="notes">&#9835;</span>
+      <span>ownmysong</span>
+      <span class="notes">&#9835;</span><span class="rule"></span>
+    </div>
+    <h1>Tell us about <em>your</em> little one</h1>
+    <p class="sub">The more you share, the more the song sounds like them and no one else. We turn your answers into real lyrics you can read, tweak, and approve.</p>
+
+    <form id="form" class="card" autocomplete="off">
+      <div class="group">
+        <p class="eyebrow"><span class="n">1</span> Who the song is for</p>
+        <div class="row">
+          <div class="field"><label for="name">Their first name</label><input id="name" placeholder="Elaiza" required /></div>
+          <div class="field"><label for="age">Age <span class="hint">(optional)</span></label><input id="age" placeholder="2, almost 3" /></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="say">How do you say the name? <span class="hint">(optional)</span></label><input id="say" placeholder="eh-LYE-zah" /></div>
+          <div class="field"><label for="from">This song is from</label><input id="from" placeholder="Nanny" /></div>
+        </div>
+      </div>
+
+      <div class="group">
+        <p class="eyebrow"><span class="n">2</span> What makes them <em>them</em></p>
+        <div class="row">
+          <div class="field"><label for="color">Favorite color <span class="hint">(optional)</span></label><input id="color" placeholder="Pink and purple" /></div>
+          <div class="field"><label for="pet">A pet they love <span class="hint">(optional)</span></label><input id="pet" placeholder="Luna the pug" /></div>
+        </div>
+        <div class="field"><label for="loves">Things they love to do</label><textarea id="loves" placeholder="Riding her scooter, gymnastics, feeding the goats carrots, helping with everything" required></textarea></div>
+        <div class="field"><label for="habit">A cute or memorable thing they always do <span class="hint">(optional)</span></label><textarea id="habit" placeholder="She fills up Luna's water bowl every morning without being asked"></textarea></div>
+        <div class="field"><label for="story">Anything else, or a little story about them <span class="hint">(optional)</span></label><textarea id="story" placeholder="She's the gentlest big helper, always kind, gives the best hugs"></textarea></div>
+      </div>
+
+      <div class="group">
+        <p class="eyebrow"><span class="n">3</span> The sound</p>
+        <div class="row">
+          <div class="field">
+            <label for="style">Music style</label>
+            <select id="style">
+              <option>Gentle lullaby</option><option>Irish folk</option><option>Upbeat pop</option>
+              <option>Acoustic folk</option><option>Country</option><option>Showtune / Broadway</option>
+              <option>Classic rock</option><option>Reggae</option><option>Orchestral / cinematic</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="feel">The feeling</label>
+            <select id="feel">
+              <option>Upbeat and playful</option><option>Gentle and soothing</option>
+              <option>Big and celebratory</option><option>Sweet and tender</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="cta" id="submit"><span>&#9835;</span> <span id="submit-label">Write the song</span></button>
+      <div id="error-slot"></div>
+    </form>
+
+    <div class="sheet-zone" id="sheet-zone"></div>
+    <p class="footnote">You'll get to read every line and change anything before it becomes a song.</p>
+  </div>
+
+<script>
+  const form = document.getElementById('form');
+  const submitBtn = document.getElementById('submit');
+  const submitLabel = document.getElementById('submit-label');
+  const sheetZone = document.getElementById('sheet-zone');
+  const errorSlot = document.getElementById('error-slot');
+
+  const loadingLines = ["Listening for their melody", "Finding the words that fit them", "Writing the chorus", "Polishing every line"];
+  const val = (id) => document.getElementById(id).value.trim();
+
+  function collect() {
+    return {
+      name: val('name'), say: val('say'), age: val('age'), from: val('from'),
+      color: val('color'), pet: val('pet'), loves: val('loves'),
+      habit: val('habit'), story: val('story'), style: val('style'), feel: val('feel')
+    };
+  }
+
+  async function generate() {
+    errorSlot.innerHTML = '';
+    submitBtn.disabled = true;
+    let i = 0;
+    submitLabel.textContent = loadingLines[0] + '...';
+    const ticker = setInterval(() => { i = (i + 1) % loadingLines.length; submitLabel.textContent = loadingLines[i] + '...'; }, 1600);
+
+    try {
+      const response = await fetch('/api/lyrics', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(collect())
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || 'Please try again.');
+      if (!data.lyrics) throw new Error('Please try again.');
+      showSheet(data.lyrics);
+    } catch (e) {
+      errorSlot.innerHTML = '<div class="error">' + escapeHtml(e.message || "The song didn't come through. Please try again.") + '</div>';
+    } finally {
+      clearInterval(ticker);
+      submitBtn.disabled = false;
+      submitLabel.textContent = "Write the song again";
+    }
+  }
+
+  function showSheet(lyrics) {
+    const name = val('name') || "Your little one";
+    const from = val('from');
+    sheetZone.innerHTML =
+      '<div class="sheet"><div class="sheet-head"><h2>' + escapeHtml(name) + "'s Song</h2>" +
+      (from ? '<span class="for">with love, from ' + escapeHtml(from) + '</span>' : '') +
+      '</div><textarea class="lyrics" id="lyrics" spellcheck="true">' + escapeHtml(lyrics) + '</textarea>' +
+      '<p class="edit-note">Read it through. Change any word you like, then approve it.</p>' +
+      '<div class="sheet-actions"><button type="button" class="btn btn-ghost" id="regen">Start over</button>' +
+      '<button type="button" class="btn btn-approve" id="approve">Approve these lyrics</button></div></div>';
+    document.getElementById('approve').addEventListener('click', approve);
+    document.getElementById('regen').addEventListener('click', () => { sheetZone.innerHTML = ''; form.scrollIntoView({ behavior: 'smooth' }); });
+    sheetZone.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function approve() {
+    const name = val('name') || "your little one";
+    sheetZone.innerHTML =
+      '<div class="sheet"><div class="done"><div class="check">&#10003;</div><h3>Lyrics approved</h3>' +
+      '<p>Next, ' + escapeHtml(name) + "'s song gets recorded in the style you chose, and the finished track lands in your inbox.</p></div></div>";
+    sheetZone.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  form.addEventListener('submit', (e) => { e.preventDefault(); generate(); });
+</script>
+</body>
+</html>
