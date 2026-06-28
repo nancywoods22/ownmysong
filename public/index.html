@@ -151,12 +151,13 @@
         <p class="eyebrow"><span class="n">1</span> Who the song is for</p>
         <div class="row">
           <div class="field"><label for="name">Their first name</label><input id="name" placeholder="Elaiza" required /></div>
-          <div class="field"><label for="age">Age <span class="hint">(optional)</span></label><input id="age" placeholder="2, almost 3" /></div>
+          <div class="field"><label for="nickname">Nickname <span class="hint">(optional)</span></label><input id="nickname" placeholder="Lala, Bug, Sweet Pea" /></div>
         </div>
         <div class="row">
+          <div class="field"><label for="age">Age <span class="hint">(optional)</span></label><input id="age" placeholder="2, almost 3" /></div>
           <div class="field"><label for="say">How do you say the name? <span class="hint">(optional)</span></label><input id="say" placeholder="eh-LYE-zah" /></div>
-          <div class="field"><label for="from">This song is from</label><input id="from" placeholder="Nanny" /></div>
         </div>
+        <div class="field"><label for="from">This song is from</label><input id="from" placeholder="Nanny" /></div>
       </div>
 
       <div class="group">
@@ -166,6 +167,7 @@
           <div class="field"><label for="pet">A pet they love <span class="hint">(optional)</span></label><input id="pet" placeholder="Luna the pug" /></div>
         </div>
         <div class="field"><label for="loves">Things they love to do</label><textarea id="loves" placeholder="Riding her scooter, gymnastics, feeding the goats carrots, helping with everything" required></textarea></div>
+        <div class="field"><label for="favorite">Their favorite habit or thing they do <span class="hint">(optional)</span></label><input id="favorite" placeholder="Twirling in every dress she puts on" /></div>
         <div class="field"><label for="habit">A cute or memorable thing they always do <span class="hint">(optional)</span></label><textarea id="habit" placeholder="She fills up Luna's water bowl every morning without being asked"></textarea></div>
         <div class="field"><label for="story">Anything else, or a little story about them <span class="hint">(optional)</span></label><textarea id="story" placeholder="She's the gentlest big helper, always kind, gives the best hugs"></textarea></div>
       </div>
@@ -211,8 +213,8 @@
 
   function collect() {
     return {
-      name: val('name'), say: val('say'), age: val('age'), from: val('from'),
-      color: val('color'), pet: val('pet'), loves: val('loves'),
+      name: val('name'), nickname: val('nickname'), say: val('say'), age: val('age'), from: val('from'),
+      color: val('color'), pet: val('pet'), loves: val('loves'), favorite: val('favorite'),
       habit: val('habit'), story: val('story'), style: val('style'), feel: val('feel')
     };
   }
